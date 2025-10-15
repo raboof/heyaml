@@ -225,7 +225,10 @@ def main():
             sys.stderr.write(f"File not found: {filename}")
             sys.exit(-1)
         else:
-            inyaml = {}  # Blank canvas if 'edit' on a new file
+            # Blank canvas if 'create' or 'edit' on a new file
+            cyaml = CryptYAML(original_eyaml="", expected_recipients=puppet_recips)
+            inyaml = {}
+
         if args.action == "cat":
             cyaml.parser.dump(inyaml, sys.stdout)
         elif args.action == "validate":
