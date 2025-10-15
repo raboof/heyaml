@@ -15,9 +15,15 @@ python3Packages.buildPythonPackage {
   patches = [
     (fetchpatch {
       # https://github.com/Humbedooh/heyaml/pull/1
-      name = "specify-poetry-output-script";
+      name = "specify-poetry-output-script.patch";
       url = "https://github.com/Humbedooh/heyaml/commit/485aec1096b476c162609c2fba9779bbaaca4a97.patch";
       hash = "sha256-tnFPGe+SHHxkKmtlwKztASfvaANyvzRDqRi4pWQbIRw=";
+    })
+    (fetchpatch {
+      # https://github.com/Humbedooh/heyaml/pull/2
+      name = "fix-create.patch";
+      url = "https://github.com/Humbedooh/heyaml/commit/65d464e420c59a25c8458793e18b80e1470093d7.patch";
+      hash = "sha256-imkKzMhnRK2TeOfiqrejm8fSVsPnXITvNzCX6QdyCqA=";
     })
   ];
   pyproject = true;
