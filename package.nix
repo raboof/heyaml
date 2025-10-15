@@ -25,6 +25,12 @@ python3Packages.buildPythonPackage {
       url = "https://github.com/Humbedooh/heyaml/commit/65d464e420c59a25c8458793e18b80e1470093d7.patch";
       hash = "sha256-imkKzMhnRK2TeOfiqrejm8fSVsPnXITvNzCX6QdyCqA=";
     })
+    (fetchpatch {
+      # https://github.com/Humbedooh/heyaml/pull/3
+      name = "preserve-trace.patch";
+      url = "https://github.com/Humbedooh/heyaml/commit/2452d4178ad54852ccb82a2de7829911a286b853.patch";
+      hash = "sha256-/A0dUPgaoG1i12jt8SqXEl6rXOrayAGyQ35mNamwP+4=";
+    })
   ];
   pyproject = true;
   build-system = [ python3Packages.poetry-core ];
