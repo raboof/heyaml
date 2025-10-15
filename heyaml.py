@@ -186,7 +186,7 @@ class CryptYAML:
                 if encrypted_data.ok:
                     encrypted_data = "".join(str(encrypted_data).splitlines()[2:][:-2])
                 else:
-                    raise CryptException(encrypted_data.status_detail)
+                    raise CryptException(f"{encrypted_data.status} {encrypted_data.status_detail}")
                 data = HIERA_TAG_ENCRYPTED_GPG.enclose(encrypted_data)
         if len(data.splitlines()) > 1:  # If this is a multiline string, use the pipe indicator
             return dumper.represent_scalar("tag:yaml.org,2002:str", data, style="|")
