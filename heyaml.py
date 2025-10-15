@@ -118,8 +118,7 @@ class CryptYAML:
         try:
             self.parser.dump(yml, tmpio)
         except CryptException as e:
-            print(f"Could not encrypt document {filename}: {e}")
-            sys.exit(-1)
+            raise RuntimeError(f"Could not encrypt document {filename}") from e
         with open(filename, "w") as f:
             f.write(tmpio.getvalue())
 
