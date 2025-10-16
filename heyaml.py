@@ -92,7 +92,7 @@ class CryptYAML:
                         for key in gpg.list_keys(keys=new_identifier):
                             if key["trust"] not in  ("f", "u"): #
                                 if not input(f"GPG key {new_identifier} from {identifier} is new, press enter to trust it or ctrl+c to cancel out: "):
-                                    sys.stderr.write(f"[INFO] Trusting {new_identifier} with TRUST_ULTIMATE.")
+                                    sys.stderr.write(f"[INFO] Trusting {new_identifier} with TRUST_ULTIMATE.\n")
                                     gpg.trust_keys(new_identifier, "TRUST_ULTIMATE")
                         identifier = new_identifier
                     else:
@@ -222,7 +222,7 @@ def main():
             cyaml = CryptYAML(original_eyaml=open(filename).read(), expected_recipients=puppet_recips)
             inyaml = cyaml.decrypt()
         elif args.action in ("cat", "recrypt"):
-            sys.stderr.write(f"File not found: {filename}")
+            sys.stderr.write(f"File not found: {filename}\n")
             sys.exit(-1)
         else:
             inyaml = {}  # Blank canvas if 'edit' on a new file
